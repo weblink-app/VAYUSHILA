@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VAYUSHILA | AI Mission Control</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <h1>VAYUSHILA Dashboard</h1>
+</nav>
+
+<div class="dashboard">
+
+  <!-- LEFT PANEL -->
+  <div class="panel">
+    <h2>Geolocation</h2>
+
+    <p><b>Current Location</b></p>
+    <p>Lat: 28.538608909486502</p>
+    <p>Lon: 77.1379152282575</p>
+
+    <h3>Target XYZ Coordinates (meters)</h3>
+    <input type="number" id="xInput" placeholder="X coordinate">
+    <input type="number" id="yInput" placeholder="Y coordinate">
+    <input type="number" id="zInput" placeholder="Z coordinate">
+
+    <button onclick="setTarget()">Set Target Coordinates</button>
+
+    <canvas id="xyzChart" height="220"></canvas>
+  </div>
+
+  <!-- CENTER PANEL -->
+  <div class="panel">
+    <h2>Altitude Control</h2>
+
+    <p>Current Altitude</p>
+    <div class="altitude-meter">2 ft</div>
+
+    <p>Target Altitude (ft)</p>
+    <input type="number" id="targetAlt" value="100">
+    <button onclick="setAltitude()">Set Target Altitude</button>
+
+    <p><b>Target Set:</b> <span id="targetAltDisplay">100</span> ft</p>
+
+    <h2>Thrust Control</h2>
+    <input type="range" min="0" max="100" value="0" id="thrust">
+    <p>Thrust Level: <span id="thrustValue">0%</span></p>
+
+    <div class="thrust-zones">
+      <span class="green">LOW (0–50%)</span>
+      <span class="yellow">MEDIUM (50–75%)</span>
+      <span class="red">HIGH (75–100%)</span>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="panel">
+    <h2>Payload Remaining</h2>
+    <canvas id="payloadChart" width="110" height="110"></canvas>
+
+    <h2>Humidity</h2>
+    <canvas id="humidityChart" width="110" height="110"></canvas>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
